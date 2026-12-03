@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video | Zeek Moore</title>
+<meta name="description" content="Zeek Moore, data science portfolio">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="home" href="index.html">Zeek Moore</a>
+  <ul><li><a href="index.html#projects">Projects</a></li><li><a href="index.html#outcomes">Outcomes</a></li><li><a href="video.html" aria-current="page">Video</a></li><li><a href="blog.html">Blog</a></li></ul>
+</nav>
+
+<main class="page">
+<div class="wrap prose">
+  <h2>Two minutes on the program</h2>
+  <p>My thoughts on the M.S. in Applied Data Science and what I'm taking with me.</p>
+  <div class="video-frame">
+    <!-- Replace this paragraph with your YouTube embed, e.g.
+    <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Zeek Moore program reflection" allowfullscreen></iframe> -->
+    <p>Video coming soon.</p>
+  </div>
+</div>
+</main>
+
+
+<div id="tip" class="tip" role="status" aria-live="polite" hidden></div>
+<script>
+(() => {
+  const tip = document.getElementById('tip');
+  const show = (el, x, y) => { tip.textContent = el.dataset.tip; tip.hidden = false;
+    const r = tip.getBoundingClientRect();
+    tip.style.left = Math.min(window.innerWidth - r.width - 12, Math.max(12, x - r.width / 2)) + 'px';
+    tip.style.top = (y - r.height - 14) + 'px'; };
+  document.querySelectorAll('[data-tip]').forEach(el => {
+    el.addEventListener('mousemove', e => show(el, e.clientX, e.clientY));
+    el.addEventListener('mouseleave', () => tip.hidden = true);
+    el.addEventListener('focus', () => { const b = el.getBoundingClientRect(); show(el, b.left + b.width / 2, b.top); });
+    el.addEventListener('blur', () => tip.hidden = true);
+  });
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.25 }) : null;
+  document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+})();
+</script>
+
+<footer>
+  <span>Zeek Moore, M.S. Applied Data Science, Syracuse University, 2026</span>
+  <span><a href="https://github.com/zeekmoore">GitHub</a> &nbsp; <a href="https://www.linkedin.com/in/zeekmoore">LinkedIn</a></span>
+</footer>
+</body>
+</html>

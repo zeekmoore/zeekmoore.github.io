@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicting music genre from lyrics | Zeek Moore</title>
+<meta name="description" content="Zeek Moore, data science portfolio">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="home" href="index.html">Zeek Moore</a>
+  <ul><li><a href="index.html#projects" aria-current="page">Projects</a></li><li><a href="index.html#outcomes">Outcomes</a></li><li><a href="video.html">Video</a></li><li><a href="blog.html">Blog</a></li></ul>
+</nav>
+
+<main class="page">
+<div class="wrap">
+<header class="project-head">
+  <h1>Predicting music genre from lyrics</h1>
+  <p class="lede">Streaming apps tag songs by genre to build playlists and recommendations. Most tagging listens to the sound. I wanted to know how much the words alone could tell us.</p>
+  <dl class="facts">
+    <div><dt>Course</dt><dd>IST 736 Text Mining</dd></div>
+    <div><dt>Role</dt><dd>Solo project</dd></div>
+    <div><dt>Tools</dt><dd>Python, scikit-learn, pandas, Google Colab</dd></div>
+  </dl>
+</header>
+
+<div class="big-stat">
+  <div><b>28,372</b><span>songs analyzed</span></div>
+  <div><b>7</b><span>genres, from blues to reggae</span></div>
+  <div><b>70%</b><span>of hip hop songs caught by the final model</span></div>
+</div>
+
+<div class="prose">
+<h3>What I did</h3>
+<p>I turned each song's lyrics into numbers using TF-IDF, a method that gives more weight to words that make a song stand out and less to words every song uses. Then I trained two models to guess the genre: Naive Bayes and a support vector machine.</p>
+<p>The data had a catch. There were eight pop songs for every hip hop song. A lazy model could guess "pop" most of the time and still look decent. So I balanced the genres and judged the models on how fair they were across all seven, not just on overall accuracy.</p>
+
+<h3>What I found</h3>
+</div>
+
+<figure class="chart reveal">
+  <figcaption class="chart-title">Songs per genre in the dataset</figcaption>
+  <div class="bars">
+      <div class="bar-row" tabindex="0" data-tip="Pop: 7,042">
+        <span class="bar-label">Pop</span>
+        <span class="bar-track"><span class="bar" style="--w:100.00%;--c:#CC7E30"></span></span>
+        <span class="bar-value">7,042</span>
+      </div>
+      <div class="bar-row" tabindex="0" data-tip="Country: 5,445">
+        <span class="bar-label">Country</span>
+        <span class="bar-track"><span class="bar" style="--w:77.32%;--c:#CC7E30"></span></span>
+        <span class="bar-value">5,445</span>
+      </div>
+      <div class="bar-row" tabindex="0" data-tip="Blues: 4,604">
+        <span class="bar-label">Blues</span>
+        <span class="bar-track"><span class="bar" style="--w:65.38%;--c:#CC7E30"></span></span>
+        <span class="bar-value">4,604</span>
+      </div>
+      <div class="bar-row" tabindex="0" data-tip="Rock: 4,034">
+        <span class="bar-label">Rock</span>
+        <span class="bar-track"><span class="bar" style="--w:57.28%;--c:#CC7E30"></span></span>
+        <span class="bar-value">4,034</span>
+      </div>
+      <div class="bar-row" tabindex="0" data-tip="Jazz: 3,845">
+        <span class="bar-label">Jazz</span>
+        <span class="bar-track"><span class="bar" style="--w:54.60%;--c:#CC7E30"></span></span>
+        <span class="bar-value">3,845</span>
+      </div>
+      <div class="bar-row" tabindex="0" data-tip="Reggae: 2,498">
+        <span class="bar-label">Reggae</span>
+        <span class="bar-track"><span class="bar" style="--w:35.47%;--c:#CC7E30"></span></span>
+        <span class="bar-value">2,498</span>
+      </div>
+      <div class="bar-row" tabindex="0" data-tip="Hip hop: 904">
+        <span class="bar-label">Hip hop</span>
+        <span class="bar-track"><span class="bar" style="--w:12.84%;--c:#8A68F0"></span></span>
+        <span class="bar-value">904</span>
+      </div></div>
+  <p class="chart-note">Pop outnumbers hip hop about 8 to 1. A lazy model could guess pop and still look decent.</p>
+</figure>
+
+<figure class="chart reveal">
+  <figcaption class="chart-title">Share of hip hop songs the model caught</figcaption>
+  <div class="bars">
+      <div class="bar-row" tabindex="0" data-tip="Naive Bayes: 18%">
+        <span class="bar-label">Naive Bayes</span>
+        <span class="bar-track"><span class="bar" style="--w:18.00%;--c:#CC7E30"></span></span>
+        <span class="bar-value">18%</span>
+      </div>
+      <div class="bar-row" tabindex="0" data-tip="SVM, balanced: 46%">
+        <span class="bar-label">SVM, balanced</span>
+        <span class="bar-track"><span class="bar" style="--w:46.00%;--c:#CC7E30"></span></span>
+        <span class="bar-value">46%</span>
+      </div>
+      <div class="bar-row" tabindex="0" data-tip="+ two-word phrases: 54%">
+        <span class="bar-label">+ two-word phrases</span>
+        <span class="bar-track"><span class="bar" style="--w:54.00%;--c:#CC7E30"></span></span>
+        <span class="bar-value">54%</span>
+      </div>
+      <div class="bar-row" tabindex="0" data-tip="Tuned SVM: 70%">
+        <span class="bar-label">Tuned SVM</span>
+        <span class="bar-track"><span class="bar" style="--w:70.00%;--c:#8A68F0"></span></span>
+        <span class="bar-value">70%</span>
+      </div></div>
+  <p class="chart-note">Balancing the genres and tuning the model took hip hop from mostly missed to mostly caught.</p>
+</figure>
+<details class="prose"><summary>See all the scores as a table</summary>
+<div class="table-scroll">
+<table class="data">
+  <thead><tr><th>Model</th><th>Accuracy</th><th>Fairness across genres (macro F1)</th><th>Hip hop caught</th></tr></thead>
+  <tbody>
+    <tr><td>Naive Bayes</td><td>0.37</td><td>0.30</td><td>18%</td></tr>
+    <tr><td>SVM, balanced</td><td>0.35</td><td>0.34</td><td>46%</td></tr>
+    <tr class="pick"><td>SVM, balanced and tuned</td><td>0.37</td><td>0.37</td><td>70%</td></tr>
+  </tbody>
+</table>
+</div>
+</details>
+<div class="prose">
+<ul class="clean">
+  <li><strong>Accuracy can lie.</strong> The first model looked fine on paper because it mostly guessed pop. Balancing made the model fairer without losing accuracy.</li>
+  <li><strong>Hip hop's language stands out most.</strong> The final model caught 70% of hip hop songs. Country, pop, and rock blurred together.</li>
+  <li><strong>The words behind the numbers matter.</strong> With profanity filtered out, hip hop's most common words looked a lot like country's. Its slang is a big part of what sets it apart.</li>
+</ul>
+</div>
+
+
+<figure class="chart reveal">
+  <figcaption class="chart-title">Where the final model's guesses landed</figcaption>
+  <div class="hm-wrap">
+    <p class="hm-axis-y">Real genre</p>
+    <div>
+      <p class="hm-axis-x">Model's guess</p>
+      <div class="heatmap" style="--n:7">
+        <span></span><span class="hm-col">blues</span><span class="hm-col">country</span><span class="hm-col">hip hop</span><span class="hm-col">jazz</span><span class="hm-col">pop</span><span class="hm-col">reggae</span><span class="hm-col">rock</span>
+        <span class="hm-row">blues</span><span class="hm-cell light diag" tabindex="0" style="--t:0.418" data-tip="261 of 921 blues songs (28%) were guessed correctly">261</span><span class="hm-cell light" tabindex="0" style="--t:0.285" data-tip="178 blues songs (19%) were guessed as country">178</span><span class="hm-cell light" tabindex="0" style="--t:0.045" data-tip="28 blues songs (3%) were guessed as hip hop">28</span><span class="hm-cell light" tabindex="0" style="--t:0.205" data-tip="128 blues songs (14%) were guessed as jazz">128</span><span class="hm-cell light" tabindex="0" style="--t:0.198" data-tip="124 blues songs (13%) were guessed as pop">124</span><span class="hm-cell light" tabindex="0" style="--t:0.146" data-tip="91 blues songs (10%) were guessed as reggae">91</span><span class="hm-cell light" tabindex="0" style="--t:0.178" data-tip="111 blues songs (12%) were guessed as rock">111</span><span class="hm-row">country</span><span class="hm-cell light" tabindex="0" style="--t:0.197" data-tip="123 country songs (11%) were guessed as blues">123</span><span class="hm-cell dark diag" tabindex="0" style="--t:1.000" data-tip="625 of 1089 country songs (57%) were guessed correctly">625</span><span class="hm-cell light" tabindex="0" style="--t:0.032" data-tip="20 country songs (2%) were guessed as hip hop">20</span><span class="hm-cell light" tabindex="0" style="--t:0.141" data-tip="88 country songs (8%) were guessed as jazz">88</span><span class="hm-cell light" tabindex="0" style="--t:0.198" data-tip="124 country songs (11%) were guessed as pop">124</span><span class="hm-cell light" tabindex="0" style="--t:0.064" data-tip="40 country songs (4%) were guessed as reggae">40</span><span class="hm-cell light" tabindex="0" style="--t:0.110" data-tip="69 country songs (6%) were guessed as rock">69</span><span class="hm-row">hip hop</span><span class="hm-cell light" tabindex="0" style="--t:0.000" data-tip="0 hip hop songs (0%) were guessed as blues">0</span><span class="hm-cell light" tabindex="0" style="--t:0.011" data-tip="7 hip hop songs (4%) were guessed as country">7</span><span class="hm-cell light diag" tabindex="0" style="--t:0.202" data-tip="126 of 181 hip hop songs (70%) were guessed correctly">126</span><span class="hm-cell light" tabindex="0" style="--t:0.013" data-tip="8 hip hop songs (4%) were guessed as jazz">8</span><span class="hm-cell light" tabindex="0" style="--t:0.018" data-tip="11 hip hop songs (6%) were guessed as pop">11</span><span class="hm-cell light" tabindex="0" style="--t:0.021" data-tip="13 hip hop songs (7%) were guessed as reggae">13</span><span class="hm-cell light" tabindex="0" style="--t:0.026" data-tip="16 hip hop songs (9%) were guessed as rock">16</span><span class="hm-row">jazz</span><span class="hm-cell light" tabindex="0" style="--t:0.139" data-tip="87 jazz songs (11%) were guessed as blues">87</span><span class="hm-cell light" tabindex="0" style="--t:0.192" data-tip="120 jazz songs (16%) were guessed as country">120</span><span class="hm-cell light" tabindex="0" style="--t:0.086" data-tip="54 jazz songs (7%) were guessed as hip hop">54</span><span class="hm-cell light diag" tabindex="0" style="--t:0.397" data-tip="248 of 769 jazz songs (32%) were guessed correctly">248</span><span class="hm-cell light" tabindex="0" style="--t:0.160" data-tip="100 jazz songs (13%) were guessed as pop">100</span><span class="hm-cell light" tabindex="0" style="--t:0.139" data-tip="87 jazz songs (11%) were guessed as reggae">87</span><span class="hm-cell light" tabindex="0" style="--t:0.117" data-tip="73 jazz songs (9%) were guessed as rock">73</span><span class="hm-row">pop</span><span class="hm-cell light" tabindex="0" style="--t:0.266" data-tip="166 pop songs (12%) were guessed as blues">166</span><span class="hm-cell light" tabindex="0" style="--t:0.435" data-tip="272 pop songs (19%) were guessed as country">272</span><span class="hm-cell light" tabindex="0" style="--t:0.165" data-tip="103 pop songs (7%) were guessed as hip hop">103</span><span class="hm-cell light" tabindex="0" style="--t:0.320" data-tip="200 pop songs (14%) were guessed as jazz">200</span><span class="hm-cell dark diag" tabindex="0" style="--t:0.578" data-tip="361 of 1408 pop songs (26%) were guessed correctly">361</span><span class="hm-cell light" tabindex="0" style="--t:0.152" data-tip="95 pop songs (7%) were guessed as reggae">95</span><span class="hm-cell light" tabindex="0" style="--t:0.338" data-tip="211 pop songs (15%) were guessed as rock">211</span><span class="hm-row">reggae</span><span class="hm-cell light" tabindex="0" style="--t:0.074" data-tip="46 reggae songs (9%) were guessed as blues">46</span><span class="hm-cell light" tabindex="0" style="--t:0.053" data-tip="33 reggae songs (7%) were guessed as country">33</span><span class="hm-cell light" tabindex="0" style="--t:0.080" data-tip="50 reggae songs (10%) were guessed as hip hop">50</span><span class="hm-cell light" tabindex="0" style="--t:0.083" data-tip="52 reggae songs (10%) were guessed as jazz">52</span><span class="hm-cell light" tabindex="0" style="--t:0.104" data-tip="65 reggae songs (13%) were guessed as pop">65</span><span class="hm-cell light diag" tabindex="0" style="--t:0.322" data-tip="201 of 500 reggae songs (40%) were guessed correctly">201</span><span class="hm-cell light" tabindex="0" style="--t:0.085" data-tip="53 reggae songs (11%) were guessed as rock">53</span><span class="hm-row">rock</span><span class="hm-cell light" tabindex="0" style="--t:0.149" data-tip="93 rock songs (12%) were guessed as blues">93</span><span class="hm-cell light" tabindex="0" style="--t:0.190" data-tip="119 rock songs (15%) were guessed as country">119</span><span class="hm-cell light" tabindex="0" style="--t:0.045" data-tip="28 rock songs (3%) were guessed as hip hop">28</span><span class="hm-cell light" tabindex="0" style="--t:0.118" data-tip="74 rock songs (9%) were guessed as jazz">74</span><span class="hm-cell light" tabindex="0" style="--t:0.222" data-tip="139 rock songs (17%) were guessed as pop">139</span><span class="hm-cell light" tabindex="0" style="--t:0.098" data-tip="61 rock songs (8%) were guessed as reggae">61</span><span class="hm-cell light diag" tabindex="0" style="--t:0.469" data-tip="293 of 807 rock songs (36%) were guessed correctly">293</span>
+      </div>
+    </div>
+  </div>
+  <p class="chart-note">Outlined squares are correct guesses. Hover any square for details. Country is the model's favorite wrong answer: 272 pop songs landed there.</p>
+</figure>
+
+<div class="prose">
+<p class="note">I filtered profanity out of the word clouds for presenting, but kept it in the training data. It's a real part of how some genres use language. Removing it would have changed what the model learned and made the results misleading.</p>
+
+<h3>Why it matters</h3>
+<p>Lyrics alone can't replace audio tagging, but they add real signal. A streaming platform could use a lyrics model alongside its existing tools, especially for genres with distinct vocabulary like hip hop.</p>
+
+
+<div class="next"><a href="inspections.html">Next project: NYC restaurant inspections</a></div>
+</div>
+</div>
+</main>
+
+
+<div id="tip" class="tip" role="status" aria-live="polite" hidden></div>
+<script>
+(() => {
+  const tip = document.getElementById('tip');
+  const show = (el, x, y) => { tip.textContent = el.dataset.tip; tip.hidden = false;
+    const r = tip.getBoundingClientRect();
+    tip.style.left = Math.min(window.innerWidth - r.width - 12, Math.max(12, x - r.width / 2)) + 'px';
+    tip.style.top = (y - r.height - 14) + 'px'; };
+  document.querySelectorAll('[data-tip]').forEach(el => {
+    el.addEventListener('mousemove', e => show(el, e.clientX, e.clientY));
+    el.addEventListener('mouseleave', () => tip.hidden = true);
+    el.addEventListener('focus', () => { const b = el.getBoundingClientRect(); show(el, b.left + b.width / 2, b.top); });
+    el.addEventListener('blur', () => tip.hidden = true);
+  });
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.25 }) : null;
+  document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+})();
+</script>
+
+<footer>
+  <span>Zeek Moore, M.S. Applied Data Science, Syracuse University, 2026</span>
+  <span><a href="https://github.com/zeekmoore">GitHub</a> &nbsp; <a href="https://www.linkedin.com/in/zeekmoore">LinkedIn</a></span>
+</footer>
+</body>
+</html>

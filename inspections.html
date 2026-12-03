@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicting NYC restaurant inspections | Zeek Moore</title>
+<meta name="description" content="Zeek Moore, data science portfolio">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="home" href="index.html">Zeek Moore</a>
+  <ul><li><a href="index.html#projects" aria-current="page">Projects</a></li><li><a href="index.html#outcomes">Outcomes</a></li><li><a href="video.html">Video</a></li><li><a href="blog.html">Blog</a></li></ul>
+</nav>
+
+<main class="page">
+<div class="wrap">
+<header class="project-head">
+  <h1>Warning restaurants before the inspector arrives</h1>
+  <p class="lede">NYC restaurant owners rarely know when a health inspector is coming. A bad grade costs real money. Our team built a model that gives owners a heads-up, so they can fix problems first.</p>
+  <dl class="facts">
+    <div><dt>Course</dt><dd>IST 707 Applied Machine Learning</dd></div>
+    <div><dt>Team</dt><dd>Jessica Aimunmondion, Joel Barnes, Mian Hamid, Zeek Moore</dd></div>
+    <div><dt>Tools</dt><dd>Python, scikit-learn, pandas, GitHub, NYC Open Data, Census data</dd></div>
+  </dl>
+</header>
+
+<div class="big-stat">
+  <div><b>200K</b><span>inspection records, 2022 to 2025</span></div>
+  <div><b>90</b><span>days of warning</span></div>
+  <div><b>7 in 10</b><span>upcoming inspections flagged</span></div>
+</div>
+
+<div class="prose">
+<h3>The question</h3>
+<p>We started by trying to predict a restaurant's grade. After feedback at the midpoint, we switched to a question owners can act on: will this restaurant be inspected in the next 90 days?</p>
+
+<h3>What we did</h3>
+<p>We cleaned NYC's public inspection records, rolled them up to one row per inspection, and built features from each restaurant's history, its borough, and neighborhood Census data like income and population density. Then we compared three models.</p>
+</div>
+
+
+<figure class="chart reveal">
+  <figcaption class="chart-title">Accuracy vs. inspections actually caught</figcaption>
+  <div class="legend-row"><span><i style="background:#8A68F0"></i>Accuracy</span><span><i style="background:#CC7E30"></i>Inspections caught</span></div>
+  <div class="bars grouped"><div class="group"><p class="group-name">Logistic regression</p>
+        <div class="bar-row" tabindex="0" data-tip="Logistic regression, accuracy: 80%">
+          <span class="bar-label">Accuracy</span>
+          <span class="bar-track"><span class="bar" style="--w:80%;--c:#8A68F0"></span></span>
+          <span class="bar-value">80%</span>
+        </div>
+        <div class="bar-row" tabindex="0" data-tip="Logistic regression, inspections caught: 26%">
+          <span class="bar-label">Inspections caught</span>
+          <span class="bar-track"><span class="bar" style="--w:26%;--c:#CC7E30"></span></span>
+          <span class="bar-value">26%</span>
+        </div></div><div class="group"><p class="group-name">Balanced logistic regression <em class="pick-tag">our pick</em></p>
+        <div class="bar-row" tabindex="0" data-tip="Balanced logistic regression, accuracy: 73%">
+          <span class="bar-label">Accuracy</span>
+          <span class="bar-track"><span class="bar" style="--w:73%;--c:#8A68F0"></span></span>
+          <span class="bar-value">73%</span>
+        </div>
+        <div class="bar-row" tabindex="0" data-tip="Balanced logistic regression, inspections caught: 70%">
+          <span class="bar-label">Inspections caught</span>
+          <span class="bar-track"><span class="bar" style="--w:70%;--c:#CC7E30"></span></span>
+          <span class="bar-value">70%</span>
+        </div></div><div class="group"><p class="group-name">Random forest</p>
+        <div class="bar-row" tabindex="0" data-tip="Random forest, accuracy: 81%">
+          <span class="bar-label">Accuracy</span>
+          <span class="bar-track"><span class="bar" style="--w:81%;--c:#8A68F0"></span></span>
+          <span class="bar-value">81%</span>
+        </div>
+        <div class="bar-row" tabindex="0" data-tip="Random forest, inspections caught: 38%">
+          <span class="bar-label">Inspections caught</span>
+          <span class="bar-track"><span class="bar" style="--w:38%;--c:#CC7E30"></span></span>
+          <span class="bar-value">38%</span>
+        </div></div></div>
+  <p class="chart-note">The most accurate models missed most real inspections. For an owner, a missed warning is worse than a false alarm.</p>
+</figure>
+<details class="prose"><summary>See the numbers as a table</summary>
+<div class="table-scroll">
+<table class="data">
+  <thead><tr><th>Model</th><th>Accuracy</th><th>Inspections caught</th></tr></thead>
+  <tbody>
+    <tr><td>Logistic regression</td><td>0.80</td><td>26%</td></tr>
+    <tr class="pick"><td>Balanced logistic regression</td><td>0.73</td><td>70%</td></tr>
+    <tr><td>Random forest</td><td>0.81</td><td>38%</td></tr>
+  </tbody>
+</table>
+</div>
+</details>
+
+
+
+
+<div class="prose">
+<h3>My part</h3>
+<ul class="clean">
+  <li>Encoded the features so models could use them, including a flag for chain vs. independent restaurants</li>
+  <li>Built the location and Census features with Mian, and reworked the pipeline so that data carried all the way through</li>
+  <li>Set up a test branch on GitHub so changes were checked before reaching the main version</li>
+  <li>Made the confusion matrices for every model and co-wrote the midterm report</li>
+</ul>
+
+<h3>What I'd do differently</h3>
+<p>Our professor pointed out that we said the new location features helped, but never showed proof. Fair point. Next time I'd run a with-and-without test before making that claim. Every claim needs evidence behind it.</p>
+
+<div class="links">
+  <a class="btn" href="https://github.com/zeekmoore/group-project-team-pandas">Team repo on GitHub</a>
+  <a class="btn" href="assets/restaurant-presentation.pdf">Presentation slides (PDF)</a>
+</div>
+
+<div class="next"><a href="library.html">Next project: library database</a></div>
+</div>
+</div>
+</main>
+
+
+<div id="tip" class="tip" role="status" aria-live="polite" hidden></div>
+<script>
+(() => {
+  const tip = document.getElementById('tip');
+  const show = (el, x, y) => { tip.textContent = el.dataset.tip; tip.hidden = false;
+    const r = tip.getBoundingClientRect();
+    tip.style.left = Math.min(window.innerWidth - r.width - 12, Math.max(12, x - r.width / 2)) + 'px';
+    tip.style.top = (y - r.height - 14) + 'px'; };
+  document.querySelectorAll('[data-tip]').forEach(el => {
+    el.addEventListener('mousemove', e => show(el, e.clientX, e.clientY));
+    el.addEventListener('mouseleave', () => tip.hidden = true);
+    el.addEventListener('focus', () => { const b = el.getBoundingClientRect(); show(el, b.left + b.width / 2, b.top); });
+    el.addEventListener('blur', () => tip.hidden = true);
+  });
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.25 }) : null;
+  document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+})();
+</script>
+
+<footer>
+  <span>Zeek Moore, M.S. Applied Data Science, Syracuse University, 2026</span>
+  <span><a href="https://github.com/zeekmoore">GitHub</a> &nbsp; <a href="https://www.linkedin.com/in/zeekmoore">LinkedIn</a></span>
+</footer>
+</body>
+</html>
