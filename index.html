@@ -16,8 +16,22 @@
   <ul><li><a href="index.html#projects">Projects</a></li><li><a href="index.html#outcomes">Outcomes</a></li><li><a href="video.html">Video</a></li><li><a href="blog.html">Blog</a></li></ul>
 </nav>
 
+<style>
+  .disc { position: absolute; width: min(88vw, 620px); aspect-ratio: 1; right: -10%; top: 50%; translate: 0 -50%; }
+  .disc .record { position: absolute; inset: 0; width: 100%; right: auto; top: auto; translate: none; }
+  .disc .record { background:
+    repeating-radial-gradient(circle at center, rgba(243,236,228,0.05) 0 1px, transparent 1px 7px),
+    conic-gradient(from 20deg, rgba(155,123,255,0.55), rgba(240,160,75,0.35), rgba(155,123,255,0.1), rgba(240,160,75,0.45), rgba(155,123,255,0.55)); }
+  .label { position: absolute; left: 50%; top: 50%; width: 36%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+    object-fit: cover; object-position: 50% 30%; border: 6px solid var(--amber);
+    box-shadow: 0 0 0 10px rgba(20,14,25,0.55), 0 20px 60px -10px rgba(240,160,75,0.45); }
+  @media (max-width: 640px) { .disc { width: 92vw; right: -18%; top: 38%; } .label { width: 40%; } }
+</style>
 <header class="hero">
-  <div class="record" aria-hidden="true"></div>
+  <div class="disc">
+    <div class="record" aria-hidden="true"></div>
+    <img class="label" src="assets/cbab2846-7c96-4ea0-91aa-41a227ea9f60.jpg" width="640" height="800" alt="Zeek Moore">
+  </div>
   <h1>Zeek<br>Moore</h1>
   <p class="roles"><strong>Data scientist.</strong> Finance graduate. Music lover. Language enthusiast. Always looking for the patterns that lead to the answers that matter.</p>
 </header>
